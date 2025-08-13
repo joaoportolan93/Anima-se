@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anima-se - Dashboard Anime.js</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-tomorrow.css"/>
+</head>
+<body>
+  <aside id="sidebar">
+    <h2 style="margin-bottom: 18px; font-size: 1.4rem;">Configurar Animação</h2>
+    <form id="anim-controls">
+      <section class="sidebar-group">
+        <h3>Movimento</h3>
+        <label>translateX <input type="range" name="translateX" min="-300" max="300" value="0" step="1"><span class="value">0</span> px <span class="tooltip" role="tooltip">Move horizontalmente</span></label>
+        <label>translateY <input type="range" name="translateY" min="-300" max="300" value="0" step="1"><span class="value">0</span> px <span class="tooltip" role="tooltip">Move verticalmente</span></label>
+        <label>translateZ <input type="range" name="translateZ" min="-300" max="300" value="0" step="1"><span class="value">0</span> px <span class="tooltip" role="tooltip">Move em profundidade</span></label>
+      </section>
+      <section class="sidebar-group">
+        <h3>Escala</h3>
+        <label>scale <input type="range" name="scale" min="0.2" max="3" value="1" step="0.01"><span class="value">1</span></label>
+        <label>scaleX <input type="range" name="scaleX" min="0.2" max="3" value="1" step="0.01"><span class="value">1</span></label>
+        <label>scaleY <input type="range" name="scaleY" min="0.2" max="3" value="1" step="0.01"><span class="value">1</span></label>
+      </section>
+      <section class="sidebar-group">
+        <h3>Rotação</h3>
+        <label>rotate <input type="range" name="rotate" min="-360" max="360" value="0" step="1"><span class="value">0</span>° <span class="tooltip" role="tooltip">Gira em torno do eixo Z</span></label>
+        <label>rotateX <input type="range" name="rotateX" min="-360" max="360" value="0" step="1"><span class="value">0</span>° <span class="tooltip" role="tooltip">Gira em torno do eixo X</span></label>
+        <label>rotateY <input type="range" name="rotateY" min="-360" max="360" value="0" step="1"><span class="value">0</span>° <span class="tooltip" role="tooltip">Gira em torno do eixo Y</span></label>
+        <label>rotateZ <input type="range" name="rotateZ" min="-360" max="360" value="0" step="1"><span class="value">0</span>° <span class="tooltip" role="tooltip">Gira em torno do eixo Z</span></label>
+      </section>
+      <section class="sidebar-group">
+        <h3>Opacidade</h3>
+        <label>opacity <input type="range" name="opacity" min="0" max="1" value="1" step="0.01"><span class="value">1</span></label>
+      </section>
+      <section class="sidebar-group">
+        <h3>Cor</h3>
+        <label>background <input type="color" name="backgroundColor" value="#6c47ff"></label>
+        <label>cor <input type="color" name="color" value="#ffffff"></label>
+        <label>border <input type="color" name="borderColor" value="#00ffb2"></label>
+      </section>
+      <section class="sidebar-group">
+        <h3>Tempo</h3>
+        <label>Duração <input type="range" name="duration" min="0" max="5000" value="1000" step="10"><span class="value">1000</span> ms <span class="tooltip" role="tooltip">Define o tempo total da animação</span></label>
+        <label>Delay <input type="range" name="delay" min="0" max="3000" value="0" step="10"><span class="value">0</span> ms <span class="tooltip" role="tooltip">Define o tempo de espera antes da animação começar</span></label>
+      </section>
+      <section class="sidebar-group">
+        <h3>Avançado</h3>
+        <label>Easing
+          <select name="easing">
+            <option value="linear">linear</option>
+            <option value="easeInQuad">easeInQuad</option>
+            <option value="easeOutQuad">easeOutQuad</option>
+            <option value="easeInOutQuad">easeInOutQuad</option>
+            <option value="easeInCubic">easeInCubic</option>
+            <option value="easeOutCubic">easeOutCubic</option>
+            <option value="easeInOutCubic">easeInOutCubic</option>
+            <option value="easeInQuart">easeInQuart</option>
+            <option value="easeOutQuart">easeOutQuart</option>
+            <option value="easeInOutQuart">easeInOutQuart</option>
+            <option value="easeInQuint">easeInQuint</option>
+            <option value="easeOutQuint">easeOutQuint</option>
+            <option value="easeInOutQuint">easeInOutQuint</option>
+            <option value="easeInSine">easeInSine</option>
+            <option value="easeOutSine">easeOutSine</option>
+            <option value="easeInOutSine">easeInOutSine</option>
+            <option value="easeInExpo">easeInExpo</option>
+            <option value="easeOutExpo">easeOutExpo</option>
+            <option value="easeInOutExpo">easeInOutExpo</option>
+            <option value="easeInCirc">easeInCirc</option>
+            <option value="easeOutCirc">easeOutCirc</option>
+            <option value="easeInOutCirc">easeInOutCirc</option>
+            <option value="easeInBack">easeInBack</option>
+            <option value="easeOutBack">easeOutBack</option>
+            <option value="easeInOutBack">easeInOutBack</option>
+            <option value="easeInElastic">easeInElastic</option>
+            <option value="easeOutElastic">easeOutElastic</option>
+            <option value="easeInOutElastic">easeInOutElastic</option>
+            <option value="easeInBounce">easeInBounce</option>
+            <option value="easeOutBounce">easeOutBounce</option>
+            <option value="easeInOutBounce">easeInOutBounce</option>
+          </select>
+        </label>
+        <label>Direction
+          <select name="direction">
+            <option value="normal">normal</option>
+            <option value="reverse">reverse</option>
+            <option value="alternate">alternate</option>
+          </select>
+        </label>
+        <label><input type="checkbox" name="loop"> Loop <span class="tooltip" role="tooltip">Repete a animação indefinidamente</span></label>
+        <label><input type="checkbox" name="infinite"> Infinito <span class="tooltip" role="tooltip">Repete a animação indefinidamente</span></label>
+        <label><input type="checkbox" name="autoplay" checked> Autoplay <span class="tooltip" role="tooltip">Inicia a animação automaticamente</span></label>
+      </section>
+    </form>
+    <section class="sidebar-group" id="stagger-group">
+      <h3>Stagger</h3>
+      <label>Quantidade de elementos
+        <input type="number" name="elementsCount" min="1" max="12" value="1" style="width: 60px; margin-left: 8px;">
+        <span class="tooltip">Quantos boxes animar em grupo</span>
+      </label>
+      <label>Delay entre elementos
+        <input type="range" name="staggerDelay" min="0" max="500" value="80" step="5">
+        <span class="value">80</span> ms
+        <span class="tooltip">Tempo entre início de cada animação</span>
+      </label>
+      <label>Direção
+        <select name="staggerDirection">
+          <option value="normal">Do primeiro ao último</option>
+          <option value="reverse">Do último ao primeiro</option>
+          <option value="center">Do centro para as pontas</option>
+        </select>
+        <span class="tooltip">Ordem do efeito stagger</span>
+      </label>
+    </section>
+    <section class="sidebar-group" id="presets-group">
+      <h3>Presets</h3>
+      <div id="presets-list">
+        <button type="button" class="preset-btn" data-preset="fadeIn" data-tooltip tabindex="0">FadeIn
+          <span class="tooltip">Aparece suavemente</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="slideUp" data-tooltip tabindex="0">SlideUp
+          <span class="tooltip">Desliza de baixo para cima</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="bounce" data-tooltip tabindex="0">Bounce
+          <span class="tooltip">Efeito de quique</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="pulse" data-tooltip tabindex="0">Pulse
+          <span class="tooltip">Pulsação suave</span>
+        </button>
+      </div>
+    </section>
+  </aside>
+  <main>
+    <section id="preview">
+      <div id="preview-controls">
+        <button type="button" id="play-btn" title="Play" class="btn"><span>▶</span></button>
+        <button type="button" id="pause-btn" title="Pause" class="btn"><span>⏸</span></button>
+        <button type="button" id="restart-btn" title="Restart" class="btn"><span>⟲</span></button>
+      </div>
+      <div id="preview-area">
+        <!-- Boxes animados serão gerados via JS -->
+      </div>
+    </section>
+    <footer id="code-panel">
+      <pre><code id="generated-code" class="language-js"></code></pre>
+      <button id="copy-btn" data-tooltip tabindex="0">Copiar código
+        <span class="tooltip" role="tooltip">Copiar código para a área de transferência</span>
+      </button>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/animator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

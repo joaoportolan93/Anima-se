@@ -1,0 +1,113 @@
+:root {
+  --color-bg: #181924;
+  --color-panel: rgba(30, 32, 48, 0.7);
+  --color-glass: rgba(40, 42, 60, 0.5);
+  --color-accent: #6c47ff;
+  --color-accent2: #00ffb2;
+  --color-text: #f3f3f7;
+  --color-muted: #a0a0b2;
+  --color-border: rgba(108, 71, 255, 0.2);
+  --blur-glass: 18px;
+  --radius: 18px;
+  --font-main: 'Inter', 'Poppins', Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #181924 60%, #23244a 100%);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  display: flex;
+  flex-direction: row;
+  overflow-x: hidden;
+}
+
+#sidebar {
+  width: 320px;
+  min-width: 260px;
+  background: var(--color-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  border-right: 1.5px solid var(--color-border);
+  box-shadow: 2px 0 16px 0 rgba(0,0,0,0.08);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+#preview {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  background: var(--color-panel);
+  margin: 32px 32px 0 32px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 32px 0 rgba(0,0,0,0.10);
+  backdrop-filter: blur(var(--blur-glass));
+  border: 1.5px solid var(--color-border);
+}
+
+#code-panel {
+  background: var(--color-glass);
+  border-top: 1.5px solid var(--color-border);
+  box-shadow: 0 -2px 16px 0 rgba(0,0,0,0.08);
+  padding: 18px 32px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin: 0 32px 32px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+#generated-code {
+  font-size: 1rem;
+  background: transparent;
+  color: var(--color-accent2);
+  border: none;
+  outline: none;
+  width: 100%;
+  min-height: 60px;
+}
+
+#copy-btn {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-family: var(--font-main);
+  cursor: pointer;
+  transition: filter 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px 0 rgba(108,71,255,0.10);
+}
+#copy-btn:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 4px 16px 0 rgba(0,255,178,0.10);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-panel);
+  border-radius: 8px;
+}
